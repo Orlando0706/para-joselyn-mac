@@ -31,10 +31,28 @@ body{font-size:1.0625rem;background:#f2f6f6;color:#163847}main{max-width:830px}h
 @media(max-width:600px){.studyActions{grid-template-columns:1fr}#openBook{min-height:49px;font-size:1.05rem}#reader h1{font-size:1.48em}.readbar button{font-size:.94rem;padding:8px 11px}.readRow{gap:9px}#reader nav{gap:6px}#reader nav button{padding:10px 6px}#reader{padding-left:16px;padding-right:16px}#reader .choice{font-size:1.04rem}}
 @media(max-width:360px){.readbar button{padding:7px;font-size:.89rem}#statusBox{font-size:.8rem}.letter svg{width:44px;right:12px;top:13px}.letter h2{font-size:1.65rem}#subjects{grid-template-columns:1fr}}
 @media(max-width:370px){.facts b{font-size:1.07rem;white-space:nowrap}.facts{font-size:.77rem}#statusBox{gap:3px;font-size:.77rem}#intro .tag{font-size:.73rem}}
+#sharing,#confirmReset{width:min(94vw,540px);max-width:none;max-height:89vh;max-height:89dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,4vw,28px)}
+#sharing h2{margin:0;font-size:1.28rem}#sharing>.bar{margin-bottom:14px}#sharing p{margin:10px 0}#sharing .bar{gap:6px}#sharing nav,#confirmReset nav{margin-top:14px;gap:8px}#sharing nav button,#confirmReset nav button{flex:auto}
+#shareURL{width:100%;font:inherit;margin:10px 0 0;border:1px solid #b7ceca;border-radius:6px;padding:8px}#previewBody{border-top:1px solid #d5e4e1;margin-top:18px;padding-top:6px}
+.lastGrade{display:block;font-size:2.15rem;color:#066359;line-height:1.1;margin:6px 0 12px}#sharePanel .tag,#previewBody .tag{margin:14px 0 4px}.gradeRow{padding:16px 0;border-top:1px solid #d6e5e2}.gradeRow b{font-size:1.18rem}.gradeRow small{display:block;margin:3px 0}.meter{margin:11px 0;height:8px;background:#e7eeee;border-radius:8px;position:relative}.meter:after{content:"";position:absolute;top:-2px;left:70%;height:12px;width:2px;background:#173e4e}.meter i{display:block;height:100%;border-radius:8px}.meter .pass{background:#098276}.meter .pending{background:#d87846}
+#sendProgress,#clearProgress,.sendGrade{width:100%;margin-top:12px}#clearProgress,#clearRun{color:#8e3944;background:white;border:1px solid #e7c7cd}#clearRun{font-size:.93rem;margin-top:18px;display:block;margin-inline:auto}#doClear{background:#993346}#undoBox{padding:14px;margin-bottom:12px;border-radius:14px;background:#fff3df}#undoBox button{margin-left:6px}#hist .small{line-height:1.5}#sharing .facts{font-size:.82rem}#sharing .facts b{font-size:1.18rem}
+@media(max-width:370px){#sharing h2{font-size:1.08rem}#sharing .facts{font-size:.75rem}#sharing .facts b{font-size:1rem}#sharing button{padding:9px}#undoBox button{display:block;margin:8px 0 0}}
+
+#shareURL{font-size:16px;margin-top:12px;color:#305367;background:#f3f8f7}
 </style>
 <main><header><strong><i aria-hidden="true">✓</i> MAC Lima Este</strong><span>Simulacro · CAS 015-2026</span></header>
 <p id="warn" class="note" hidden>Este navegador bloquea el almacenamiento. Mantén abierta esta pestaña para conservar el historial y evitar repeticiones.</p>
-<div id="home"><section id="intro"><div class="letter">
+<section id="sharePanel" hidden><p class="tag">MAC Lima Este · Solo lectura</p><h1>Avance de Joselyn</h1><p class="small">Este reporte muestra el avance al compartirlo. Para ver nuevas notas, abre el último enlace que te envíe Joselyn.</p><div id="sharedBody"></div><nav><button class="light" id="exitReport">Ir al simulacro</button></nav></section>
+<dialog id="sharing" aria-labelledby="shareTitle">
+<div class="bar"><h2 id="shareTitle">Compartir avance</h2><button class="light" id="closeShare">Cerrar</button></div>
+<p>Envíale este resumen a Henry por WhatsApp. Incluye tus notas, fechas y temas leídos en este navegador. Tus respuestas se quedan aquí.</p>
+<p class="small">Quien tenga el enlace podrá ver esta copia. Cada vez que quieras mostrar nuevos resultados, comparte otro enlace.</p>
+<nav><button id="nativeShare">Compartir…</button><button class="light" id="copyLink">Copiar enlace</button></nav>
+<input aria-label="Enlace del reporte" id="shareURL" readonly hidden><p id="copyMsg" class="good" role="status"></p>
+<div id="previewBody"></div>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="resetTitle"><h2 id="resetTitle">¿Volver a cero?</h2><p>Se borrarán las notas, las respuestas, el simulacro en curso y las marcas de lectura de este navegador. Volverás a la primera prueba.</p><p class="small">Los demás dispositivos y los enlaces ya compartidos conservarán sus datos.</p><nav><button id="cancelClear" class="light" autofocus>Cancelar</button><button id="doClear">Sí, reiniciar todo</button></nav></dialog>
+<div id="home"><div id="undoBox" role="status" hidden>Todo está en cero. <button class="light" id="undoReset">Deshacer</button></div><section id="intro"><div class="letter">
 <div><h2>Para Joselyn</h2><p>Mi amor, hice este simulacro para acompañarte mientras estudias. Sé cuánto te esfuerzas y estoy orgulloso de ti. Confío en ti y te amo mucho.</p><span class="signature">Con amor, tu enamorado Henry</span></div>
 <svg viewBox="0 0 190 155" aria-hidden="true">
 <path d="M27 67L96 18L166 67V147H27Z" fill="#d16c7d" opacity=".14"/>
@@ -54,8 +72,8 @@ body{font-size:1.0625rem;background:#f2f6f6;color:#163847}main{max-width:830px}h
 <details><summary>Cómo practicar</summary><p>Cada acierto vale 1,5 puntos. Apruebas con 21 de 30. El reloj empieza al pulsar el botón y sigue corriendo si sales. Puedes cambiar de pregunta con la cuadrícula y corregir respuestas antes de finalizar.</p><p>En cada simulacro hay 6 preguntas básicas, 8 intermedias y 6 avanzadas. La dificultad y la distribución por temas son orientativas. Son ejercicios de preparación creados para esta práctica.</p><p>Después de diez pruebas, el simulacro combina situaciones del manual y cambia datos de cálculo para que puedas seguir practicando. Los conceptos y algunos casos vuelven a aparecer para reforzar lo aprendido. El historial queda en este navegador y dispositivo. Abre una sola pestaña y evita borrar sus datos.</p></details>
 <details><summary>Qué repasar antes de empezar</summary><ul><li><b>Manual, págs. 12 y 19.</b> Funciones de orientación, límites de tu rol y a quién reportas.</li><li><b>Págs. 25–26 y 29–36.</b> Saludo, requisitos, atención preferente, discapacidad, conflictos y reclamos.</li><li><b>Págs. 41–42.</b> Diferencia entre el sistema de colas y el SISMAC. Practica el cálculo de espera y atención.</li><li><b>Ley 27815, arts. 6 a 8.</b> Distingue principios, deberes y prohibiciones. Repasa los canales del Programa MAC.</li></ul></details></section>
 
-<section id="taller"><h2>Práctica técnica</h2><p>Elige un tema para resolver 10 ejercicios sin reloj y recibir ayuda al instante. Esta práctica no cambia tus notas.</p><div id="subjects"></div><details><summary>¿Qué pide MAC Lima Este?</summary><p>El perfil pide nivel básico en procesador de textos, hojas de cálculo y presentaciones. Practicamos con Word, Excel y PowerPoint. El perfil indica que inglés y quechua no aplican.</p><p>Estudia el manual de 2025, la gestión administrativa y los sistemas de colas. SIGA-MEF es un ejemplo complementario. La convocatoria no exige un programa administrativo específico ni señala cuántas preguntas serán de ofimática.</p><p>Las bases distribuyen el examen en 15 preguntas del perfil y 5 de gestión pública, ética, integridad y gestión institucional. La práctica no contiene preguntas oficiales del examen.</p></details><details><summary>Antes de la evaluación oficial</summary><ul><li>Revisa la última citación de MAC. Prepara una conexión estable y un espacio tranquilo donde estés sola. La sala admite el ingreso desde 10 minutos antes de la hora indicada. No se permite volver a entrar.</li><li>Configura tus apellidos y nombres, cámara, micrófono y acceso al chat. Ten a mano el DNI físico o, si no lo tienes, el certificado de inscripción C4 de RENIEC.</li><li>El enlace se comparte por el chat tras la asistencia. Mantén la cámara y el micrófono encendidos. No uses audífonos, apuntes ni otras páginas. Cierra este simulacro antes del examen.</li><li>Elige las preguntas dentro del aplicativo. No recargues la página ni uses la flecha de retroceso del navegador. Revisa que hayas marcado las 20 y pulsa Finalizar antes de que termine el tiempo.</li></ul><p>Bases del proceso CAS 015-2026-PMAC-UA, páginas 6 y 7.</p></details></section><section id="hist"><div class="bar"><h2>Mi progreso</h2><small id="record"></small></div><div id="stats"></div><details id="past" hidden><summary>Historial de notas y respuestas</summary><div id="historyList"></div></details></section></div>
-<section id="reader" hidden></section><section id="practice" hidden></section><section id="exam" hidden><div class="bar"><span id="topic" class="tag"></span><span id="clock" role="timer">30:00</span></div><progress id="prog" max="20" value="0"></progress><h2 id="title" tabindex="-1"></h2><div id="choices"></div><nav><button id="prev" class="light">Anterior</button><button id="next">Siguiente</button></nav><div id="nums"></div><div class="bar"><small id="count"></small><button class="light" id="finish">Finalizar</button></div></section>
+<section id="taller"><h2>Práctica técnica</h2><p>Elige un tema para resolver 10 ejercicios sin reloj y recibir ayuda al instante. Esta práctica no cambia tus notas.</p><div id="subjects"></div><details><summary>¿Qué pide MAC Lima Este?</summary><p>El perfil pide nivel básico en procesador de textos, hojas de cálculo y presentaciones. Practicamos con Word, Excel y PowerPoint. El perfil indica que inglés y quechua no aplican.</p><p>Estudia el manual de 2025, la gestión administrativa y los sistemas de colas. SIGA-MEF es un ejemplo complementario. La convocatoria no exige un programa administrativo específico ni señala cuántas preguntas serán de ofimática.</p><p>Las bases distribuyen el examen en 15 preguntas del perfil y 5 de gestión pública, ética, integridad y gestión institucional. La práctica no contiene preguntas oficiales del examen.</p></details><details><summary>Antes de la evaluación oficial</summary><ul><li>Revisa la última citación de MAC. Prepara una conexión estable y un espacio tranquilo donde estés sola. La sala admite el ingreso desde 10 minutos antes de la hora indicada. No se permite volver a entrar.</li><li>Configura tus apellidos y nombres, cámara, micrófono y acceso al chat. Ten a mano el DNI físico o, si no lo tienes, el certificado de inscripción C4 de RENIEC.</li><li>El enlace se comparte por el chat tras la asistencia. Mantén la cámara y el micrófono encendidos. No uses audífonos, apuntes ni otras páginas. Cierra este simulacro antes del examen.</li><li>Elige las preguntas dentro del aplicativo. No recargues la página ni uses la flecha de retroceso del navegador. Revisa que hayas marcado las 20 y pulsa Finalizar antes de que termine el tiempo.</li></ul><p>Bases del proceso CAS 015-2026-PMAC-UA, páginas 6 y 7.</p></details></section><section id="hist"><div class="bar"><h2>Mi progreso</h2><small id="record"></small></div><div id="stats"></div><details id="past" hidden><summary>Historial de notas y respuestas</summary><div id="historyList"></div></details><button id="sendProgress">Compartir avance</button><p class="small">Puedes compartir tus notas y lecturas con Henry. Solo verá el reporte que le envíes.</p><button id="clearProgress" type="button">Reiniciar todo</button></section></div>
+<section id="reader" hidden></section><section id="practice" hidden></section><section id="exam" hidden><div class="bar"><span id="topic" class="tag"></span><span id="clock" role="timer">30:00</span></div><progress id="prog" max="20" value="0"></progress><h2 id="title" tabindex="-1"></h2><div id="choices"></div><nav><button id="prev" class="light">Anterior</button><button id="next">Siguiente</button></nav><div id="nums"></div><div class="bar"><small id="count"></small><button class="light" id="finish">Finalizar</button></div><button id="clearRun">Reiniciar todo</button></section>
 <div id="result" hidden></div><dialog id="verify"><h2>¿Terminar la práctica?</h2><p id="pend"></p><nav><button class="light" id="back">Volver</button><button id="yes">Ver puntaje</button></nav></dialog>
 <footer id="refs">Práctica independiente · <a href="https://cdn.www.gob.pe/uploads/document/file/8320095/6931638-manual-funcionamiento-centro-mac.pdf?v=1752006839" target="_blank" rel="noopener">Manual MAC 2025</a><a href="https://www.leyes.congreso.gob.pe/Documentos/Leyes/27815.pdf" target="_blank" rel="noopener">Ley 27815</a><a href="https://convocatorias.mac.gob.pe:9443/concursos/015-2026-PMAC-UA" target="_blank" rel="noopener">Convocatoria</a></footer></main>
 <script>
@@ -113,6 +131,7 @@ function home(){
  window.scrollTo(0,0)
 }
 function start(){
+ forgetBackup();
  if(live)return;
  if(!state.deck.length)state.deck=state.history.length>=10?advancedDeck(state.history.length):buildDeck(state.history.at(-1)?.ids||seq(20).map(i=>10*i+3));
  const ids=state.deck.shift();
@@ -142,6 +161,7 @@ function review(t,index){
  const num=t.score,tech=t.ids.slice(0,15).filter((id,i)=>question(id)[1]===t.answers[i]).length;
  el('exam').hidden=el('home').hidden=true;el('result').hidden=el('refs').hidden=false;
  el('result').innerHTML='<section><p class="tag">'+descrip(index)+(t.timeout?' · Tiempo agotado':'')+'</p><h1>'+fmt(num*1.5)+' / 30 puntos</h1><p>'+(num>=14?'Alcanzaste el mínimo de la práctica.':(num===13?'Te faltó un acierto':'Te faltaron '+(14-num)+' aciertos')+' para llegar al mínimo.')+'</p><div class="facts"><div><b>'+num+'/20</b>Aciertos</div><div><b>'+tech+'/15</b>Perfil</div><div><b>'+(num-tech)+'/5</b>Transversales</div></div><nav><button id="miss" class="light">Ver solo errores</button><button id="again">Progreso y nueva práctica</button></nav></section>';
+ el('result').append(btn('Compartir avance',openShare,'sendGrade'));
  coach(t,index);
  t.ids.forEach((id,i)=>{
   const q=question(id),ok=q[1]===t.answers[i],card=document.createElement('article');card.className=ok?'ok':'wrong';
@@ -278,6 +298,7 @@ const chapterOf=q=>{const i=bank.indexOf(q);if(i===163)return 15;return i>=140&&
 const sections={0:'El puesto y la atención al ciudadano',10:'Operación, sistemas e indicadores',16:'Ofimática básica',19:'Gestión pública, ética e integridad'};
 function saveBook(){try{localStorage.setItem(marksKey,JSON.stringify(book))}catch{storageError()}}
 function readGuide(index=-1){
+ forgetBackup();
  if(live)return;
  if(reader.hidden){
   origin=el('result').hidden?el('home'):el('result');
@@ -354,7 +375,117 @@ function lessonFor(id){
  return groupFor(id)
 }
 
+const sharePrefix='#avance=',baseSite='https://orlando0706.github.io/para-joselyn-mac/';
+function packProgress(){
+ const rows=state.history,n=rows.length;
+ const raw=new Uint8Array(10+5*n),data=new DataView(raw.buffer);
+ raw[0]=1;data.setUint32(1,Math.floor(Date.now()/1000));data.setUint16(5,n);
+ for(const i of book.done)raw[7+(i>>3)]|=1<<(i%8);
+ rows.forEach((t,i)=>{
+  const tech=t.ids.slice(0,15).filter((id,j)=>question(id)[1]===t.answers[j]).length;
+  const k=10+i*5;
+  data.setUint32(k,Math.floor(t.time/1000));raw[k+4]=tech*8+(t.score-tech)+(t.timeout?128:0);
+ });
+ let chars='';for(const v of raw)chars+=String.fromCharCode(v);
+ return btoa(chars).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+function unpackProgress(str){
+ if(str.length>450000||!/^[a-zA-Z0-9_-]+$/.test(str))throw Error();
+ const raw=Uint8Array.from(atob(str.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+ const data=new DataView(raw.buffer);
+ if(raw[0]!==1||raw.length!==10+5*data.getUint16(5))throw Error();
+ const done=lessons.map((_,i)=>i).filter(i=>raw[7+(i>>3)]&(1<<(i%8)));
+ const rows=[];
+ for(let k=10;k<raw.length;k+=5){
+  const stamp=data.getUint32(k)*1000,tech=(raw[k+4]>>3)&15,other=raw[k+4]&7;
+  if(other>5)throw Error();
+  rows.push({stamp,tech,other,timeout:!!(raw[k+4]&128),score:tech+other})
+ }
+ return {done,rows,created:data.getUint32(1)*1000}
+}
+const stampLima=ms=>new Date(ms).toLocaleString('es-PE',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
+function reportBody(node,report){
+ const {done,rows,created}=report,n=rows.length;
+ const pts=s=>fmt(s*1.5);
+ node.replaceChildren();
+ const tag=(parent,kind,text,cls='')=>{const a=document.createElement(kind);a.textContent=text;a.className=cls;parent.append(a);return a};
+ tag(node,'p','Al '+stampLima(created)+' · Lima','small');
+ const stats=tag(node,'div','','facts');
+ function stat(value,label){let a=tag(stats,'div','');tag(a,'b',value);a.append(document.createTextNode(label))}
+ stat(n,'Pruebas');stat(rows.filter(r=>r.score>=14).length,'Aprobadas');stat(done.length+'/23','Temas leídos');
+ if(n){
+  const last=rows[n-1].score,avg=rows.reduce((sum,r)=>sum+r.score,0)*1.5/n;
+  const best=rows.reduce((m,r)=>Math.max(m,r.score),0);
+  tag(node,'p','Última nota','tag');tag(node,'strong',pts(last)+' / 30','lastGrade');
+  tag(node,'p','Promedio de '+fmt(avg.toFixed(1))+' · Mejor nota de '+pts(best));
+  tag(node,'h2','Notas por simulacro');
+  tag(node,'p','Se aprueba con 21 de 30 puntos. La prueba más reciente aparece primero.','small');
+  for(let i=n-1;i>=0;i--){
+   const r=rows[i],a=tag(node,'div','','gradeRow'),b=tag(a,'div','','bar');
+   tag(b,'strong','Simulacro '+(i+1));tag(b,'b',pts(r.score)+' / 30',r.score>=14?'good':'bad');
+   tag(a,'small',stampLima(r.stamp)+(r.timeout?' · Tiempo agotado':''));
+   let meter=tag(a,'div','','meter');const fill=tag(meter,'i','',r.score>=14?'pass':'pending');fill.style.width=r.score*5+'%';
+   tag(a,'div',r.score+'/20 aciertos · '+(r.score>=14?'Aprobado':'Por reforzar'));
+   tag(a,'small','Perfil '+r.tech+'/15 · Transversales '+r.other+'/5')
+  }
+ }else tag(node,'p','Aún no hay simulacros terminados.');
+ if(done.length){
+  const d=tag(node,'details','');tag(d,'summary','Temas marcados como leídos');
+  const list=tag(d,'ul','');for(const i of done)tag(list,'li',lessons[i].name)
+ }
+}
+function openShare(){
+ const packed=packProgress(),url=baseSite+sharePrefix+packed;
+ reportBody(el('previewBody'),unpackProgress(packed));
+ const status=el('copyMsg'),input=el('shareURL');
+ input.value=url;input.hidden=false;input.onclick=()=>input.select();status.textContent='';
+ el('copyLink').onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);status.textContent='Enlace copiado. Pégalo en tu conversación con Henry.'}
+  catch{input.hidden=false;input.focus();input.select();status.textContent='Selecciona y copia el enlace para enviarlo.'}
+ };
+ el('nativeShare').hidden=typeof navigator.share!=='function';
+ el('nativeShare').onclick=async()=>{
+  try{await navigator.share({title:'Mi avance en MAC',text:'Henry, te comparto mi avance en los simulacros de MAC. ♥',url})}
+  catch(e){if(e.name!=='AbortError')status.textContent='Puedes usar Copiar enlace y pegarlo en WhatsApp.'}
+ };
+ el('sharing').showModal();el('sharing').scrollTop=0
+}
+el('sendProgress').onclick=openShare;
+el('closeShare').onclick=()=>el('sharing').close();
+let backup=null;
+function forgetBackup(){backup=null;el('undoBox').hidden=true}
+function askReset(){el('confirmReset').showModal()}
+el('clearProgress').onclick=el('clearRun').onclick=askReset;
+el('cancelClear').onclick=()=>el('confirmReset').close();
+function cleanViews(){
+ for(const k of ['result','reader','practice','historyList','previewBody','choices','nums'])el(k).replaceChildren();
+ el('shareURL').value='';el('past').open=false;el('record').textContent='0 intentos';
+ questions=[];answers=[];at=0;deadline=0;plusCache.clear();reader.hidden=true;
+ el('sharePanel').hidden=true;el('home').hidden=false;
+}
+el('doClear').onclick=()=>{
+ el('confirmReset').close();if(el('verify').open)el('verify').close();
+ if(live&&state.run){state.run.answers=answers;state.run.at=at}
+ backup={state,book};live=false;clearInterval(interval);state=empty();book={done:[],last:null};
+ save();saveBook();cleanViews();home();el('undoBox').hidden=false;
+};
+el('undoReset').onclick=()=>{
+ if(!backup)return;
+ state=backup.state;book=backup.book;forgetBackup();save();saveBook();
+ if(state.run)resume();else home()
+};
+function showReport(){
+ if(!window.location||!window.location.hash.startsWith(sharePrefix))return false;
+ el('home').hidden=el('exam').hidden=el('result').hidden=el('practice').hidden=reader.hidden=el('refs').hidden=true;
+ el('sharePanel').hidden=false;
+ try{reportBody(el('sharedBody'),unpackProgress(window.location.hash.slice(sharePrefix.length)))}
+ catch{el('sharedBody').textContent='El enlace está incompleto o no es válido. Pide que te compartan el avance otra vez.'}
+ window.scrollTo(0,0);return true
+}
+el('exitReport').onclick=()=>window.location.replace(window.location.pathname+window.location.search);
+window.addEventListener('hashchange',()=>window.location.reload());
+
 window.addEventListener('storage',e=>{if(e.key===key && e.newValue===localStorage.getItem(key))location.reload()});
 document.addEventListener('visibilitychange',()=>{if(live)tick()});
-if(state.run)resume();else home();
+if(!showReport()){if(state.run)resume();else home()}
 </script></html>
